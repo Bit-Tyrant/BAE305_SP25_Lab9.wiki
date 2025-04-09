@@ -1,7 +1,7 @@
 # Lab  9. Take Control: The PID Feedback Controller
 ***
 
-By: Zachary Lloyd, Andrew Meade, Z Uruakpa
+By: Zachary Lloyd, Andrew Meade, Z Uruakpa 
 
 ***
 ## Summary
