@@ -15,15 +15,15 @@ By: Zachary Lloyd, Andrew Meade, Z Uruakpa
 
 •	SparkFun Inventor’s kit
 
-&nbsp; o 	RedBoard
+&nbsp;&nbsp;  o 	RedBoard
 
-&nbsp; o 	Ultrasonic sensor
+&nbsp;&nbsp;  o 	Ultrasonic sensor
 
-&nbsp; o 	Two motors
+&nbsp;&nbsp;  o 	Two motors
 
-&nbsp; o 	Motor Driver
+&nbsp;&nbsp;  o 	Motor Driver
 
-&nbsp; o 	Battery pack
+&nbsp;&nbsp;  o 	Battery pack
 
 
 ***
