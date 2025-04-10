@@ -7,7 +7,7 @@ By: Zachary Lloyd, Andrew Meade, Z Uruakpa
 ## Summary
 ***
 
-&nbsp; Using the robot car built and coded in the last few labs, the intent of this lab is to create a program with PID control to maintain a set distance from a wall. Using variables as coefficients for a pre-loaded library, the objective is to tune the algorithm to adjust based on the sensor information and to keep a set distance from the wall.
+&nbsp; Building upon the robot car developed in previous labs, this experiment implements a PID (Proportional-Integral-Derivative) control system to regulate the robot’s distance from a wall. Using a preloaded Arduino PID library, the system adjusts motor output based on ultrasonic sensor feedback. The primary objective is to tune the PID coefficients (Kp, Ki, Kd) to minimize error and maintain a stable, accurate positioning in relation to a wall.
 
 ***
 ## Materials
@@ -42,9 +42,9 @@ By: Zachary Lloyd, Andrew Meade, Z Uruakpa
 ## Test Procedure and Results
 ***
 
-&nbsp; The testing procedure was reconciling code to work with the imported library. There weren't many sweeping changes to the original code besides connecting the library to the existing code. We set the output of the PID, affected by the coefficients: Kp, Ki, and Kd, to be the output of the machine response to sensing danger close... which, rather than being artillery too close to friendly soldiers, it was a rather immovable wall being too close to stop. 
+&nbsp; The testing procedure was reconciling code to work with the imported library. There weren't many sweeping changes to the original code besides connecting the library to the existing code. We initialized variables that would allow it to take distance sensing data and use a PID function to calibrate the speed of the motors. We set the output of the PID, affected by the coefficients: Kp, Ki, and Kd, to be the output of the machine responding to sensing a wall, trying to correct to keep the car at a set distance.
 
-&nbsp; Once the program could recognize the PID function and respond to the wall, fine tuning it required a careful eye. Each member of the team made an effort to isolate the correct coefficients.
+&nbsp; Once the program could recognize the PID function and respond to the wall, fine tuning it required a careful eye. Each member of the team made an effort to isolate the correct coefficients. Through trial and error we isolated the coefficients that we felt gave us the best outcome and demonstrated it to Dr. Jarro. Below is our code from Lab 6 updated to control for distance using a PID control.
 
 ```cpp
 
@@ -62,11 +62,11 @@ double output;
 
 double check;                         
 
-double Kp = 10;                       
+double Kp = 8;                       
 
-double Ki = 1.4 ;                      
+double Ki = 1.2 ;                      
 
-double Kd = 0.3;                      
+double Kd = 0.25;                      
 
 //the right motor will be controlled by the motor A pins on the motor driver
 const int AIN1 = 13;           //control pin 1 on the motor driver for the right motor
@@ -238,7 +238,7 @@ void leftMotor(int motorSpeed)                        //function for driving the
 ## Discussion
 ***
 
-&nbsp; Adapting the values of Kp, Ki, and Kd was more difficult than finding the answer or calculation. It was not coding skill that decided how it worked, it was by observation. It was reminiscent of the first PID program, the grain feeder, by observation. PID is natural to the human brain, of course, but putting into action with a system, carefully watching its reaction to every coefficient change, was an investigation into the process of how we identify things that way (through PID) naturally. 
+&nbsp; Adapting the values of Kp, Ki, and Kd was more difficult than finding the answer or calculation. It was not coding skill that decided how it worked, it was by observation. It was reminiscent of the first PID program, the grain feeder, by observation. Feedback is intuitive to the human brain but seeing how these mathematical operations effected the feedback and tuning the coefficients to see what would be the most stable long term was interesting. It makes sense how this would be an important part of using automation to maintain any longer term process you wanted to engineer.
 
 ***
 ## Conclusion
