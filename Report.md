@@ -41,6 +41,11 @@ By: Zachary Lloyd, Andrew Meade, Z Uruakpa
 ***
 ## Test Procedure and Results
 ***
+
+&nbsp; The testing procedure was reconciling code to work with the imported library. There weren't many sweeping changes to the original code besides connecting the library to the existing code. We set the output of the PID, affected by the coefficients: Kp, Ki, and Kd, to be the output of the machine response to sensing danger close... which, rather than being artillery too close to friendly soldiers, it was a rather immovable wall being too close to stop. 
+
+&nbsp; Once the program could recognize the PID function and respond to the wall, fine tuning it required a careful eye. Each member of the team made an effort to isolate the correct coefficients.
+
 ```cpp
 
 
@@ -117,7 +122,7 @@ void setup() {
 void loop() {  
 myPID.Compute();                                          
 
-speed = (map(ouptut, 0, 255, 60, 255));
+speed = (map(output, 0, 255, 70, 255));
 	 digitalWrite(trigPin, LOW);  
 	delayMicroseconds(2);  
 	digitalWrite(trigPin, HIGH);  
@@ -233,6 +238,7 @@ void leftMotor(int motorSpeed)                        //function for driving the
 ## Discussion
 ***
 
+&nbsp; Adapting the values of Kp, Ki, and Kd was more difficult than finding the answer or calculation. It was not coding skill that decided how it worked, it was by observation. It was reminiscent of the first PID program, the grain feeder, by observation. PID is natural to the human brain, of course, but putting into action with a system, carefully watching its reaction to every coefficient change, was an investigation into the process of how we identify things that way (through PID) naturally. 
 
 ***
 ## Conclusion
